@@ -1835,7 +1835,7 @@ fun AddLinkDialog(
                         } else title
 
                         val finalImg = if (imageUrl.isBlank()) {
-                            "https://www.google.com/s2/favicons?sz=64&domain_url=${java.net.URLEncoder.encode(finalUrl, "UTF-8")}"
+                            com.example.data.model.directFaviconUrl(finalUrl)
                         } else imageUrl
 
                         onAdd(

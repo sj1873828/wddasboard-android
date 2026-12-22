@@ -16,6 +16,8 @@ import androidx.compose.ui.graphics.Color
 import coil.Coil
 import coil.ImageLoader
 import coil.decode.SvgDecoder
+import coil.disk.DiskCache
+import coil.memory.MemoryCache
 import com.example.data.model.SharedAttachment
 import com.example.ui.DashboardViewModel
 import com.example.ui.FloatingDashboardScreen
@@ -38,7 +40,18 @@ class MainActivity : ComponentActivity() {
             .components {
                 add(SvgDecoder.Factory())
             }
-            .crossfade(true)
+            .crossfade(false)
+            .memoryCache {
+                MemoryCache.Builder(this)
+                    .maxSizePercent(0.20)
+                    .build()
+            }
+            .diskCache {
+                DiskCache.Builder()
+                    .directory(cacheDir.resolve("coil_cache"))
+                    .maxSizePercent(0.02)
+                    .build()
+            }
             .build()
         Coil.setImageLoader(imageLoader)
 

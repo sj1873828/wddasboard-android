@@ -2,5 +2,5 @@
   "name": "wddashboard",
   "description": "Lanzador flotante y dashboard para Android sincronizado con WebDAV",
   "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+  "majorCapabilities": []
 }

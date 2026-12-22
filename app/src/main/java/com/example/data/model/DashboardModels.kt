@@ -406,18 +406,29 @@ fun resolveImageModel(context: Context, rawImg: String, serverUrl: String): Any 
     return resolvedUrl
 }
 
+fun directFaviconUrl(pageUrl: String): String {
+    return try {
+        val uri = URI(pageUrl.trim())
+        val scheme = uri.scheme?.lowercase()
+        val host = uri.host
+        if ((scheme == "http" || scheme == "https") && !host.isNullOrBlank()) {
+            val portPart = if (uri.port != -1) ":${uri.port}" else ""
+            "$scheme://$host$portPart/favicon.ico"
+        } else {
+            ""
+        }
+    } catch (_: Exception) {
+        ""
+    }
+}
+
 fun resolveFaviconOrImageModel(context: Context, rawImg: String, url: String, serverUrl: String): Any {
     val trimmedImg = rawImg.trim()
-    if (trimmedImg.isNotBlank() && trimmedImg != "#") {
+    if (trimmedImg.isNotBlank() && trimmedImg != "#" &&
+        !trimmedImg.contains("google.com/s2/favicons", ignoreCase = true)
+    ) {
         return resolveImageModel(context, trimmedImg, serverUrl)
     }
     val resolvedPage = resolveWebDavUrl(url, serverUrl)
-    if (resolvedPage.startsWith("http://", ignoreCase = true) || resolvedPage.startsWith("https://", ignoreCase = true)) {
-        return try {
-            "https://www.google.com/s2/favicons?sz=64&domain_url=${URLEncoder.encode(resolvedPage, "UTF-8")}"
-        } catch (_: Exception) {
-            ""
-        }
-    }
-    return ""
+    return directFaviconUrl(resolvedPage)
 }

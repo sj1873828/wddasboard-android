@@ -790,11 +790,7 @@ class DashboardViewModel(application: Application) : AndroidViewModel(applicatio
                 cleanUrl
             }
         }
-        val faviconImg = try {
-            "https://www.google.com/s2/favicons?sz=64&domain_url=${java.net.URLEncoder.encode(cleanUrl, "UTF-8")}"
-        } catch (_: Exception) {
-            ""
-        }
+        val faviconImg = com.example.data.model.directFaviconUrl(cleanUrl)
 
         val appContext = context.applicationContext
         _uiState.value = _uiState.value.copy(
